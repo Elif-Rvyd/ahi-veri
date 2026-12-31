@@ -1,0 +1,363 @@
+:root {
+  color-scheme: dark;
+  /* Üniversite logosunun renkleri; mavi, lacivertte seçilsin diye bir ton açık */
+  --blue: #1c7ed6;
+  --green: #5db747;
+  --yellow: #f8ad1a;
+  /* Lacivert zemin ve üzerindeki tonlar */
+  --navy: #040b1a;
+  --navy-deep: #02060f;
+  --panel: #0a1730;
+  --text: #f5f8fc;
+  --muted: #b4c5da;
+  --line: #223759;
+  --page-width: 54rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  background: var(--navy);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Navbar */
+/* Navbar ile sayfayı ayıran mavi, yeşil, turuncu çizgi */
+.navbar::after {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    var(--blue) 0 33.33%,
+    var(--green) 33.33% 66.66%,
+    var(--yellow) 66.66%
+  );
+}
+
+.navbar {
+  background: var(--navy-deep);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.25rem;
+}
+
+.navbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+nav a {
+  display: grid;
+  min-height: 2rem;
+  place-items: center;
+  padding: 0 0.875rem;
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 180ms ease-out;
+}
+
+nav a:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+nav a[aria-current] {
+  background: #fff;
+  color: var(--navy);
+}
+
+.brand img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* İçerik */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.heading p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+button {
+  min-width: 6.5rem;
+  min-height: 2rem;
+  padding: 0.35rem 0.875rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--navy-deep);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease-out;
+}
+
+button:hover:not(:disabled) {
+  background: #ffc654;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+.scroll:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--line);
+}
+
+dl > div {
+  padding: 0.875rem 1rem;
+  background: var(--panel);
+}
+
+dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+dd {
+  display: flex;
+  align-items: center;
+  min-height: 2.125rem;
+  margin: 0.25rem 0 0;
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+dd.text {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.alert {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #8a6a25;
+  border-radius: 8px;
+  background: #33301f;
+  color: #ffdc94;
+  line-height: 1.5;
+}
+
+.empty {
+  margin: 0;
+  padding: 2rem 1.25rem;
+  border: 1px dashed #5a7ba6;
+  border-radius: 10px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.table {
+  margin-top: 1.25rem;
+}
+
+.caption {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+}
+
+.caption strong {
+  margin-right: 0.35rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.scroll {
+  overflow: auto;
+  max-height: 32rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.5rem 1rem;
+  text-align: left;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--navy-deep);
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+tbody tr + tr td {
+  border-top: 1px solid var(--line);
+}
+
+button.secondary {
+  margin-top: 0.75rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+button.secondary:hover {
+  background: var(--panel);
+}
+
+details {
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+summary {
+  width: fit-content;
+  color: var(--text);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+code {
+  color: var(--text);
+  font-size: 0.75rem;
+}
+
+li code {
+  display: block;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.source {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Dar ekran: üstte logo ve ad, altta bağlantılar */
+@media (max-width: 48rem) {
+  .navbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    padding-inline: var(--gutter);
+  }
+
+  /* Parmakla basmak için en az 44 px */
+  nav a,
+  button {
+    min-height: 2.75rem;
+  }
+
+  nav a {
+    flex: 1;
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

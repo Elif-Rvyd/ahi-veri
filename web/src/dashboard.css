@@ -1,0 +1,460 @@
+main {
+  --page-width: 72rem;
+}
+
+.sample {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.sample strong {
+  margin-right: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 5px;
+  background: #33301f;
+  color: #ffdc94;
+  font-weight: 600;
+}
+
+.year {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.year select {
+  min-height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 1px solid #5a7ba6;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.year select:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Özet sayılar */
+.metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+}
+
+.metrics .change {
+  min-height: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+/* Kartlar */
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1rem 1.125rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+h2 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.note {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Grafik alanı */
+.plot {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem;
+  min-height: 15rem;
+  padding: 1.25rem 0 2.4rem;
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.axis {
+  position: relative;
+  width: 2.4rem;
+  color: var(--muted);
+}
+
+.axis span {
+  position: absolute;
+  right: 0;
+  line-height: 1;
+  transform: translateY(50%);
+}
+
+.area {
+  position: relative;
+}
+
+.area hr {
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: #1a2c4a;
+}
+
+.bands {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.plot button.band {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border-radius: 6px 6px 0 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.plot button.band:hover {
+  background: rgb(255 255 255 / 0.05);
+}
+
+.plot button.band[aria-pressed='true'] {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.plot button.band:focus-visible {
+  z-index: 3;
+  outline-offset: -3px;
+}
+
+.column {
+  position: relative;
+  width: min(24px, 60%);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4px 4px 0 0;
+  transform-origin: bottom;
+  animation: grow 500ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 40ms) backwards;
+}
+
+.stack > span {
+  flex-basis: 0;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.value {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+
+.tick {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.band[aria-pressed='true'] .tick {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.lines polyline {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.dot {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+}
+
+/* Fareyle gelince ya da klavyeyle seçilince açılan ipucu */
+.tip {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: calc(100% + 4px);
+  display: grid;
+  gap: 0.25rem;
+  min-width: 9rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #5a7ba6;
+  border-radius: 8px;
+  background: var(--navy-deep);
+  font-size: 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease-out;
+}
+
+.tip.left {
+  right: calc(100% + 4px);
+  left: auto;
+}
+
+.band:hover,
+.band:focus-visible {
+  z-index: 3;
+}
+
+.band:hover .tip,
+.band:focus-visible .tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tip > span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tip strong {
+  margin-left: auto;
+  padding-left: 1rem;
+}
+
+.tip .sum {
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Halka */
+.donut {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-top: 1rem;
+}
+
+.ring {
+  position: relative;
+  width: 11rem;
+}
+
+.ring svg {
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 14;
+  transition:
+    stroke-dasharray 300ms ease-out,
+    stroke-dashoffset 300ms ease-out;
+}
+
+.ring p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.ring strong {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.donut ul {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.donut li {
+  display: grid;
+  grid-template-columns: auto 1fr auto 3.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.donut li + li {
+  border-top: 1px solid var(--line);
+}
+
+.donut small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+
+/* Yıl tablosu */
+.card .scroll {
+  margin-top: 0.75rem;
+}
+
+.numbers th,
+.numbers td {
+  padding: 0.55rem 0.875rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.numbers th:first-child {
+  text-align: left;
+}
+
+.numbers tbody th {
+  position: static;
+  background: none;
+  color: var(--text);
+}
+
+.numbers tbody tr + tr th {
+  border-top: 1px solid var(--line);
+}
+
+.numbers .selected {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.numbers .selected > * {
+  font-weight: 600;
+}
+
+@media (max-width: 48rem) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .metrics {
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  }
+
+  .year select {
+    min-height: 2.75rem;
+  }
+
+  /* İpucu ekrandan taşmasın diye grafiğin karşı kenarına yaslanır */
+  .tip {
+    right: calc(var(--after) * -100%);
+    left: auto;
+  }
+
+  .tip.left {
+    right: auto;
+    left: calc(var(--before) * -100%);
+  }
+
+  .numbers th,
+  .numbers td {
+    padding-inline: 0.35rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack {
+    animation: none;
+  }
+}
